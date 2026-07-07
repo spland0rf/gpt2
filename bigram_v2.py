@@ -28,7 +28,7 @@ except Exception as e:
 #with open('input.txt', 'r', encoding='utf-8') as f:
 #    text = f.read()
 
-file_path = '/content/drive/MyDrive/Colab/tiny_shakespeare.txt'
+file_path = '/content/drive/MyDrive/Projects/gpt2/tiny_shakespeare.txt'
 
 with open(file_path, 'r', encoding='utf-8') as f:
     text = f.read()
@@ -79,10 +79,17 @@ class BigramLanguageModel(nn.Module):
         super().__init__()
         # each token directly reads off the logits for the next token from a lookup table
         self.token_embedding_table = nn.Embedding(vocab_size, n_embed)
+        self.position_embedding_table = nn.Embedding(vocab_size, n_embed)
+        self.lm_head = nn.Linear(n_embed, vocab_size)
 
     def forward(self, idx, targets=None):
+        B, T = idx.shape
 
         # idx and targets are both (B,T) tensor of integers
+        tok_emb = self.token_embedding_table(idx) # (B,T,C)
+        pos_emb = self.position_embedding_table(torch.arange(T, device=device)) # (T,C)
+        x = tok_emb + pos_emb # (B,T,C)
+        logits = self.lm_head(x) # (B,T,vocab_size)
         logits = self.token_embedding_table(idx) # (B,T,C)
 
         if targets is None:

@@ -25,7 +25,7 @@ except Exception as e:
 #with open('input.txt', 'r', encoding='utf-8') as f:
 #    text = f.read()
 
-file_path = '/content/drive/MyDrive/Colab/tiny_shakespeare.txt'
+file_path = '/content/drive/MyDrive/Projects/gpt2/tiny_shakespeare.txt'
 
 with open(file_path, 'r', encoding='utf-8') as f:
     text = f.read()
